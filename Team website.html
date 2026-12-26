@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aurora Technologies – Where Creativity Meets Innovation</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#172033;--paper:#f7f8fc;--card:#fff;--violet:#5156d9;--violet-d:#3d42b5;--line:#d9deea;--muted:#626d82;--accent:#ec6b66;--surface:#eef1f8}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 1rem/1.65 Inter,system-ui,sans-serif;background:linear-gradient(180deg,#fbfcff 0,#f4f6fb 62%,#eef1f8 100%);color:var(--ink)}
+h1,h2,h3{font-family:Sora,Inter,system-ui,sans-serif;line-height:1.15}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+.wrap{max-width:1080px;margin:auto;padding:0 20px}
+section{padding:72px 0}
+h2{font-size:clamp(1.6rem,4vw,2.3rem);margin-bottom:12px}
+.sub{color:var(--muted);max-width:56ch;margin-bottom:32px}
+.btn{display:inline-block;border:0;border-radius:10px;background:var(--violet);color:#fff;font:600 1rem Inter,sans-serif;padding:13px 22px;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--violet-d)}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+nav b{font:800 1.3rem Sora,sans-serif}
+nav a{margin-left:20px;text-decoration:none;font-weight:500}
+.theme-toggle{margin-left:18px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:600 .85rem Inter,sans-serif;cursor:pointer;box-shadow:0 8px 24px #17203312}
+body.night{--ink:#f4f6ff;--paper:#0d1222;--card:#171d31;--violet:#9a98ff;--violet-d:#b0afff;--line:#3a4565;--muted:#b8c1dc;--accent:#ff9288;--surface:#12182b}
+body{transition:background .35s,color .35s}
+body.night{background:linear-gradient(145deg,#0d1222 0%,#11182d 55%,#15142d 100%)}
+body.night .pane{box-shadow:8px 8px 0 #eef2ff;border-color:#eef2ff}
+body.night .need{background:linear-gradient(135deg,#141a33,#34306d);border:1px solid var(--line)}
+body.night .btn.alt{border-color:var(--ink)}
+body.night .filters button{border-color:#596681;background:#1b233a;color:#f4f6ff}
+body.night .filters button:hover{background:#293454;color:#fff}
+body.night .filters button[aria-pressed=true]{background:#9a98ff;border-color:#b8b7ff;color:#11152b}
+body.night .demo,body.night .member{border-color:#3a4565;background:#171d31;box-shadow:0 18px 48px #00000035}
+body.night .theme-toggle{background:#171d31;border-color:#596681;color:#f4f6ff}
+body.night nav a{color:#dce2f7}
+body.night .demo a{color:#b4b2ff}
+body.night .tags span{color:#eef2ff}
+body.night .tags span{background:#222a43}
+body.night input,body.night textarea{color:#eef2ff;background:#0f1528}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding:40px 0 80px}
+.hero h1{font-size:clamp(2.2rem,6vw,3.8rem);margin-bottom:18px}
+.hero p{color:var(--muted);max-width:48ch;margin-bottom:26px}
+.hero .btn+.btn{margin-left:10px}
+.stage{perspective:1000px;height:380px;display:grid;place-items:center}
+.stack{position:relative;width:230px;height:300px;transform-style:preserve-3d;transform:rotateX(14deg) rotateY(-28deg);transition:transform .15s}
+.pane{position:absolute;inset:0;border-radius:14px;border:2px solid var(--ink);background:var(--card);padding:16px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:8px 8px 0 var(--ink)}
+.pane i{display:block;height:8px;border-radius:4px;background:var(--line);margin-top:8px}
+.pane i:first-of-type{width:60%;background:var(--ink)}
+.pane strong{font:700 1rem Sora,sans-serif}
+.pane:nth-child(1){transform:translateZ(-90px);background:#dfe3ff}
+.pane:nth-child(2){transform:translateZ(0);background:#fff}
+.pane:nth-child(3){transform:translateZ(90px);background:var(--violet);color:#fff}
+.pane:nth-child(3) i{background:#ffffff66}.pane:nth-child(3) i:first-of-type{background:#fff}
+
+/* demos */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filters button{border:1px solid #bdc5d7;background:#fff;color:#172033;border-radius:999px;padding:8px 17px;font:600 .92rem Inter,sans-serif;cursor:pointer;box-shadow:0 4px 14px #17203308}
+.filters button:hover{background:#eef0ff;border-color:#777ce2;color:#3036a5}
+.filters button[aria-pressed=true]{background:#5156d9;border-color:#5156d9;color:#fff;box-shadow:0 6px 16px #5156d940}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:18px}
+.demo{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px;text-align:left;box-shadow:0 18px 48px #17203312;transition:transform .2s,box-shadow .2s}
+.demo:hover{transform:translateY(-5px);box-shadow:0 24px 54px #17203320}
+.demo small{color:var(--muted)}
+.demo p{color:var(--muted);flex:1;font-size:.95rem}
+.demo a{font-weight:600;color:var(--violet)}
+
+/* team */
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.member{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 18px 48px #17203312}
+.avatar{width:54px;height:54px;border-radius:50%;background:var(--violet);color:#fff;display:grid;place-items:center;font:800 1.3rem Sora,sans-serif;margin-bottom:12px}
+.member .role{color:var(--muted);margin-bottom:10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tags span{background:var(--paper);border-radius:6px;padding:2px 9px;font-size:.85rem}
+
+/* forms */
+.need{position:relative;overflow:hidden;background:linear-gradient(135deg,#19224a,#263b78);color:#fff;border-radius:28px;padding:52px;box-shadow:0 30px 80px #17203338}
+.need:before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:#8b85ff55;right:-100px;top:-150px}
+.need .sub{color:#d4daf2}
+.project-layout{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.75fr);gap:44px;align-items:start}
+.project-form{display:grid;gap:12px}
+.contact-panel{display:grid;gap:14px}
+.contact-card{display:flex;align-items:center;gap:14px;background:#ffffff12;border:1px solid #ffffff30;border-radius:16px;padding:16px;text-decoration:none;backdrop-filter:blur(8px)}
+.contact-card:hover{background:#ffffff20}
+.contact-icon{width:42px;height:42px;border-radius:12px;background:#fff;color:#263b78;display:grid;place-items:center;font-weight:800}
+.contact-card small{display:block;color:#cbd3ef}
+form{display:grid;gap:12px}
+label{font-weight:500}
+input,textarea{width:100%;border:1px solid #ffffff50;border-radius:12px;padding:12px 14px;font:inherit;background:#ffffff10;color:#fff}
+input::placeholder,textarea::placeholder{color:#cad2ed}
+.msg{min-height:1.5em;font-weight:500}
+footer{padding:30px 0 50px;color:var(--muted)}
+
+/* review dialog */
+dialog{border:2px solid var(--ink);border-radius:16px;padding:26px;max-width:420px;width:92%}
+dialog::backdrop{background:#101a3399}
+.stars{display:flex;gap:6px;margin:12px 0}
+.stars button{font-size:1.9rem;line-height:1;border:0;background:none;cursor:pointer;color:var(--line)}
+.stars button.on{color:#f5a623}
+.row{display:flex;gap:10px;margin-top:14px}
+
+@media(max-width:780px){.hero{grid-template-columns:1fr}.stage{height:320px}nav{gap:12px;align-items:flex-start}nav div{display:flex;flex-wrap:wrap;justify-content:flex-end}nav a{margin-left:8px}.project-layout{grid-template-columns:1fr}.need{padding:32px 22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><b>Aurora Technologies</b><div><a href="#demos" data-i18n="navWork">Our work</a><a href="#team" data-i18n="navTeam">Team</a><a href="#need" data-i18n="navProject">Start a project</a><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to night mode">🌙 Night</button></div></nav>
+
+  <header class="hero">
+    <div>
+      <h1 data-i18n="heroTitle">Websites and automation, built by one team.</h1>
+      <p data-i18n="heroText">Pick the kind of site you need from our ready demos. We customise it with your name, products and WhatsApp button, then connect automation so every enquiry reaches you instantly.</p>
+      <a class="btn" href="#demos" data-i18n="heroPrimary">See our demos</a><a class="btn alt" href="#need" data-i18n="heroSecondary">Tell us what you need</a>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="stack" id="stack">
+        <div class="pane"><strong>Store</strong><div><i></i><i></i></div></div>
+        <div class="pane"><strong>Business</strong><div><i></i><i></i></div></div>
+        <div class="pane"><strong>Landing page</strong><div><i></i><i></i></div></div>
+      </div>
+    </div>
+  </header>
+</div>
+
+<section id="demos"><div class="wrap">
+  <h2 data-i18n="demosTitle">Choose a demo</h2>
+  <p class="sub" data-i18n="demosText">Open any demo in a new tab. When you come back, you can leave a quick review.</p>
+  <div class="filters" id="filters" role="group" aria-label="Filter demos"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section id="team"><div class="wrap">
+  <h2 data-i18n="teamTitle">The team</h2>
+  <p class="sub" data-i18n="teamText">Every project is built by developers who each own a part of it.</p>
+  <div class="team" id="teamList"></div>
+</div></section>
+
+<section id="need"><div class="wrap">
+  <div class="need">
+    <h2 data-i18n="needTitle">Can't find your type of site?</h2>
+    <p class="sub" data-i18n="needText">Describe what you need. The message goes straight to our team and we reply on WhatsApp.</p>
+    <div class="project-layout">
+      <form class="project-form" id="needForm">
+        <div><label for="n1" data-i18n="nameLabel">Your name</label><input id="n1" name="name" placeholder="Your name" required></div>
+        <div><label for="n2" data-i18n="whatsappLabel">WhatsApp number</label><input id="n2" name="whatsapp" inputmode="tel" placeholder="03XX XXXXXXX" required></div>
+        <div><label for="n3" data-i18n="needLabel">What do you need?</label><textarea id="n3" name="need" rows="4" required></textarea></div>
+        <button class="btn" type="submit" data-i18n="sendButton">Send to the team</button>
+        <p class="msg" id="needMsg" role="status"></p>
+      </form>
+      <aside class="contact-panel" aria-label="Direct contact">
+        <a class="contact-card" href="https://wa.me/923233816750" target="_blank" rel="noopener">
+          <span class="contact-icon">WA</span>
+          <span><small data-i18n="contactWhatsApp">WhatsApp</small><strong>0323-3816750</strong></span>
+        </a>
+        <a class="contact-card" href="mailto:Hamza10829230@gmail.com">
+          <span class="contact-icon">@</span>
+          <span><small data-i18n="contactEmail">Email</small><strong>Hamza10829230@gmail.com</strong></span>
+        </a>
+      </aside>
+    </div>
+  </div>
+</div></section>
+
+<div class="wrap"><footer>
+  <p>Aurora Technologies – Where Creativity Meets Innovation. Faisalabad, Pakistan.</p>
+  <p><a href="https://wa.me/923233816750" data-i18n="whatsappChat">Chat on WhatsApp</a> · <a href="mailto:Hamza10829230@gmail.com">Hamza10829230@gmail.com</a></p>
+</footer></div>
+
+<dialog id="reviewBox" aria-labelledby="rvTitle">
+  <h3 id="rvTitle" data-i18n="reviewTitle">How was the demo?</h3>
+  <p class="sub" id="rvName" style="margin:6px 0 0"></p>
+  <div class="stars" id="stars" role="group" aria-label="Rating"></div>
+  <label for="rvText" data-i18n="reviewLabel">What would you change?</label>
+  <textarea id="rvText" rows="3"></textarea>
+  <div class="row"><button class="btn" id="rvSend" data-i18n="reviewSend">Send review</button><button class="btn alt" id="rvSkip" data-i18n="reviewSkip">Skip</button></div>
+</dialog>
+
+<script>
+/* 1. Paste your n8n Webhook (Production URL) here. Reviews and project requests are sent to it. */
+const WEBHOOK = "PASTE_YOUR_N8N_WEBHOOK_URL_HERE";
+
+/* 2. Replace each "#" with the live link of that demo (GitHub Pages / Netlify). */
+const DEMOS = [
+  {n:"Team portfolio", t:"Portfolio", d:"Personal or team page for students, freelancers and professionals.", u:"https://creativeteam-portfolio.netlify.app/", du:"Students, freelancers aur professionals ke liye Personal ya Team page."},
+  {n:"Online store", t:"Store", d:"Clothes, cosmetics and home sellers: products, cart and order button.", u:"https://muskannoor40pk-art.github.io/Muskan-Commerce-Sales-Dashboard/", du:"Kapron, cosmetics aur home sellers ke liye Products, Cart aur Order button."},
+  {n:"Masha Chocolate", t:"Store", d:"Gift-box and dessert shop with menu and order button.", u:"https://chocolate-masha.vercel.app/", du:"Gift-box aur dessert shop ka Menu aur Order button."},
+  {n:"Suit & Pant", t:"Store", d:"Men's wear catalogue with sizes and WhatsApp ordering.", u:"https://muskannoor40pk-art.github.io/React-App/", du:"Men's wear catalogue with Sizes aur WhatsApp ordering."},
+  {n:"Perfume shop", t:"Store", d:"Fragrance store with categories and a featured collection.", u:"https://perfume-ns.netlify.app/", du:"Fragrance store with Categories aur Featured collection."},
+  {n:"Business website", t:"Business", d:"Clinics, academies and salons: services, contact and WhatsApp button.", u:"https://student-management-system-ns.netlify.app/", du:"Clinics, academies aur salons ke liye Services, Contact aur WhatsApp button."},
+  {n:"Booking website", t:"Business", d:"Appointments for doctors, salons and tutors.", u:"https://muskannoor40pk-art.github.io/Problem-Solution-Website/", du:"Doctors, salons aur tutors ke liye Appointments."},
+  {n:"Landing page", t:"Landing page", d:"One page for a single offer, course or admission drive.", u:"https://muskannoor40pk-art.github.io/Registration-Form/", du:"Ek Offer, course ya admission drive ke liye single page."}
+];
+const TEAM = [
+  {n:"Muskan Noor", r:"Front-end and automation", s:["HTML","CSS","JavaScript","React (learning)","n8n","Spline 3D"], g:"https://github.com/muskannoor40pk-art"},
+  {n:"Nisha Shaikh", r:"Web developer", s:["HTML","CSS","JavaScript","Bootstrap","jQuery","PHP","Laravel","C#","ASP.NET MVC","MySQL"], g:"https://github.com/nishashaikh-dev"},
+  {n:"Hamza Hussain", r:"Web developer", s:["HTML","CSS","JavaScript","Bootstrap","Git"], g:"https://github.com/HamzaSoomro12"},
+  {n:"Syeda Rida Shah", r:"Digital Marketing & Office Specialist", s:["MS Office","Microsoft Word","Excel","PowerPoint","Digital Marketing","Email Marketing","Social Media Advertising","SEO","Basic Computer Skills"], g:"#"}
+];
+
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+const COPY = {
+  night:{
+    navWork:"Our work",navTeam:"Team",navProject:"Start a project",
+    heroTitle:"Websites and automation, built by one team.",
+    heroText:"Pick the kind of site you need from our ready demos. We customise it with your name, products and WhatsApp button, then connect automation so every enquiry reaches you instantly.",
+    heroPrimary:"See our demos",heroSecondary:"Tell us what you need",
+    demosTitle:"Choose a demo",demosText:"Open any demo in a new tab. When you come back, you can leave a quick review.",
+    teamTitle:"The team",teamText:"Every project is built by developers who each own a part of it.",
+    needTitle:"Can't find your type of site?",needText:"Describe what you need. The message goes straight to our team and we reply on WhatsApp.",
+    nameLabel:"Your name",whatsappLabel:"WhatsApp number",needLabel:"What do you need?",sendButton:"Send to the team",whatsappChat:"Chat on WhatsApp",contactWhatsApp:"WhatsApp",contactEmail:"Email",
+    reviewTitle:"How was the demo?",reviewLabel:"What would you change?",reviewSend:"Send review",reviewSkip:"Skip"
+  },
+  day:{
+    navWork:"Hamara kaam",navTeam:"Team",navProject:"Shuru karein",
+    heroTitle:"Ek Team ki taraf se Websites aur Automation.",
+    heroText:"Apni zarurat ke liye Ready demo select karein. Hum ise aap ke name, Products aur WhatsApp button ke saath customise karenge aur Automation se har enquiry foran aap tak pahunchayenge.",
+    heroPrimary:"Demos dekhein",heroSecondary:"Zarurat batayein",
+    demosTitle:"Demo select karein",demosText:"Koi bhi Demo new tab mein kholein. Wapas aane par aap Quick review de sakte hain.",
+    teamTitle:"Team",teamText:"Har Project Developers ki ek Team mil kar tayar karti hai.",
+    needTitle:"Apni type ki Website nahi mili?",needText:"Jo chahiye ise batayein. Message hamari Team tak pahunchega aur hum WhatsApp par reply karenge.",
+    nameLabel:"Aap ka name",whatsappLabel:"WhatsApp number",needLabel:"Aap ko kya chahiye?",sendButton:"Team ko bhejein",whatsappChat:"WhatsApp par Chat karein",contactWhatsApp:"WhatsApp",contactEmail:"Email",
+    reviewTitle:"Demo kaisa raha?",reviewLabel:"Aap kya change karwana chahein ge?",reviewSend:"Review bhejein",reviewSkip:"Skip"
+  }
+};
+
+let mode = "day";
+function applyLanguage(){
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.dataset.i18n;
+    if(COPY[mode][key]) el.textContent = COPY[mode][key];
+  });
+  document.documentElement.lang = mode === "day" ? "ur-Latn" : "en";
+  drawGrid();
+  drawTeam();
+  const toggle = $("themeToggle");
+  toggle.textContent = mode === "day" ? "🌙 Night" : "☀️ Day";
+  toggle.setAttribute("aria-label", mode === "day" ? "Switch to night mode" : "Switch to day mode");
+}
+function setMode(next){
+  mode = next;
+  document.body.classList.toggle("night", mode === "night");
+  try { localStorage.theme = mode; } catch (_) {}
+  applyLanguage();
+}
+
+const CONTACT = {
+  email:"Hamza10829230@gmail.com",
+  whatsapp:"+923233816750",
+  whatsappDisplay:"0323-3816750"
+};
+
+async function send(payload){
+  payload = {...payload, contact:CONTACT};
+  if(WEBHOOK.startsWith("PASTE")){ console.log("Webhook not set:", payload); return true; }
+  try{
+    const r = await fetch(WEBHOOK,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+    return r.ok;
+  }catch(e){ return false; }
+}
+
+/* demos + filters */
+const cats = ["All", ...new Set(DEMOS.map(d => d.t))];
+let active = "All", pending = null;
+function drawFilters(){
+  $("filters").innerHTML = cats.map(c => `<button type="button" aria-pressed="${c===active}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+}
+function drawGrid(){
+  $("grid").innerHTML = DEMOS.filter(d => active==="All" || d.t===active).map((d,i) =>
+    `<article class="demo"><small>${esc(d.t)}</small><h3>${esc(d.n)}</h3><p>${esc(mode==="day" ? d.du : d.d)}</p><a href="${esc(d.u)}" target="_blank" rel="noopener" data-n="${esc(d.n)}">${mode==="day" ? "Demo kholein" : "Open demo"}</a></article>`).join("");
+}
+$("filters").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  active = b.dataset.c; drawFilters(); drawGrid();
+});
+$("grid").addEventListener("click", e => {
+  const a = e.target.closest("a[data-n]"); if(a) pending = a.dataset.n;
+});
+drawFilters(); drawGrid();
+
+/* team */
+function drawTeam(){
+  $("teamList").innerHTML = TEAM.map(m =>
+    `<article class="member"><div class="avatar" aria-hidden="true">${esc(m.n[0])}</div><h3>${esc(m.n)}</h3><p class="role">${esc(m.r)}</p>
+     <div class="tags">${m.s.map(s=>`<span>${esc(s)}</span>`).join("")}</div>
+     ${m.g==="#" ? "" : `<a href="${esc(m.g)}" target="_blank" rel="noopener">GitHub</a>`}</article>`).join("");
+}
+drawTeam();
+
+$("themeToggle").addEventListener("click", () => setMode(mode === "day" ? "night" : "day"));
+let savedTheme = "day";
+try { savedTheme = localStorage.theme === "night" ? "night" : "day"; } catch (_) {}
+setMode(savedTheme);
+
+/* review popup: opens when the visitor returns from a demo tab */
+let stars = 0;
+$("stars").innerHTML = [1,2,3,4,5].map(n => `<button type="button" data-s="${n}" aria-label="${n} star${n>1?"s":""}">★</button>`).join("");
+$("stars").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  stars = +b.dataset.s;
+  [...$("stars").children].forEach((x,i) => x.classList.toggle("on", i < stars));
+});
+document.addEventListener("visibilitychange", () => {
+  if(document.visibilityState==="visible" && pending){
+    $("rvName").textContent = pending;
+    $("reviewBox").showModal();
+  }
+});
+$("rvSkip").onclick = () => { pending = null; $("reviewBox").close(); };
+$("rvSend").onclick = async () => {
+  await send({type:"review", demo:pending, rating:stars, comment:$("rvText").value, time:new Date().toISOString()});
+  pending = null; stars = 0; $("rvText").value = "";
+  [...$("stars").children].forEach(x => x.classList.remove("on"));
+  $("reviewBox").close();
+};
+
+/* project request form */
+$("needForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const ok = await send({type:"request", name:f.get("name"), whatsapp:f.get("whatsapp"), need:f.get("need"), time:new Date().toISOString()});
+  $("needMsg").textContent = ok
+    ? (mode === "day" ? "Mil gaya. Hum jald WhatsApp par aap ko message karenge." : "Received. We will message you on WhatsApp soon.")
+    : (mode === "day" ? "Bheja nahi ja saka. Baraah karam WhatsApp par message karein." : "Could not send. Please message us on WhatsApp instead.");
+  if(ok) e.target.reset();
+});
+
+/* hero 3D tilt (mouse only) */
+const stack = $("stack");
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  addEventListener("mousemove", e => {
+    const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+    stack.style.transform = `rotateX(${14 - y*16}deg) rotateY(${-28 + x*24}deg)`;
+  });
+}
+</script>
+</body>
+</html>
