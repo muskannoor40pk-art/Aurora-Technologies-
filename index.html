@@ -117,8 +117,8 @@ dialog::backdrop{background:#101a3399}
   .hero p{font-size:.95rem}
   .hero .btn+.btn{margin-left:6px}
   .hero .btn{padding:11px 14px;font-size:.9rem}
-  .stage{height:280px;width:100%;overflow:hidden}
-  .stack{width:190px;height:250px}
+  .stage{height:340px;width:100%;overflow:hidden;margin-bottom:18px}
+  .stack{width:150px;height:210px;transform:rotateX(12deg) rotateY(-22deg) scale(.72)!important}
   .filters{gap:7px}
   .filters button{padding:7px 12px;font-size:.85rem}
   .grid{grid-template-columns:1fr}
@@ -136,8 +136,8 @@ dialog::backdrop{background:#101a3399}
   nav a{font-size:.78rem}
   .hero h1{font-size:2rem}
   .hero .btn{display:inline-flex;justify-content:center}
-  .stage{height:250px}
-  .stack{width:170px;height:225px}
+  .stage{height:320px}
+  .stack{width:150px;height:210px;transform:rotateX(12deg) rotateY(-22deg) scale(.68)!important}
   .need{padding:26px 14px}
   .contact-card{padding:13px}
 }
@@ -205,16 +205,16 @@ dialog::backdrop{background:#101a3399}
 
 <div class="wrap"><footer>
   <p>Aurora Technologies – Where Creativity Meets Innovation. Faisalabad, Pakistan.</p>
-  <p><a href="https://wa.me/923233816750" data-i18n="whatsappChat">Chat on WhatsApp</a> · <a href="mailto:Hamza10829230@gmail.com">Hamza10829230@gmail.com</a></p>
+  <p><a href="https://wa.me/923233816750">Chat on WhatsApp</a></p>
 </footer></div>
 
 <dialog id="reviewBox" aria-labelledby="rvTitle">
-  <h3 id="rvTitle" data-i18n="reviewTitle">How was the demo?</h3>
+  <h3 id="rvTitle">How was the demo?</h3>
   <p class="sub" id="rvName" style="margin:6px 0 0"></p>
   <div class="stars" id="stars" role="group" aria-label="Rating"></div>
-  <label for="rvText" data-i18n="reviewLabel">What would you change?</label>
+  <label for="rvText">What would you change?</label>
   <textarea id="rvText" rows="3"></textarea>
-  <div class="row"><button class="btn" id="rvSend" data-i18n="reviewSend">Send review</button><button class="btn alt" id="rvSkip" data-i18n="reviewSkip">Skip</button></div>
+  <div class="row"><button class="btn" id="rvSend">Send review</button><button class="btn alt" id="rvSkip">Skip</button></div>
 </dialog>
 
 <script>
@@ -223,14 +223,14 @@ const WEBHOOK = "PASTE_YOUR_N8N_WEBHOOK_URL_HERE";
 
 /* 2. Replace each "#" with the live link of that demo (GitHub Pages / Netlify). */
 const DEMOS = [
-  {n:"Team portfolio", t:"Portfolio", d:"Personal or team page for students, freelancers and professionals.", u:"https://creativeteam-portfolio.netlify.app/", du:"Students, freelancers aur professionals ke liye Personal ya Team page."},
-  {n:"Online store", t:"Store", d:"Clothes, cosmetics and home sellers: products, cart and order button.", u:"https://muskannoor40pk-art.github.io/Muskan-Commerce-Sales-Dashboard/", du:"Kapron, cosmetics aur home sellers ke liye Products, Cart aur Order button."},
-  {n:"Masha Chocolate", t:"Store", d:"Gift-box and dessert shop with menu and order button.", u:"https://chocolate-masha.vercel.app/", du:"Gift-box aur dessert shop ka Menu aur Order button."},
-  {n:"Suit & Pant", t:"Store", d:"Men's wear catalogue with sizes and WhatsApp ordering.", u:"https://muskannoor40pk-art.github.io/React-App/", du:"Men's wear catalogue with Sizes aur WhatsApp ordering."},
-  {n:"Perfume shop", t:"Store", d:"Fragrance store with categories and a featured collection.", u:"https://perfume-ns.netlify.app/", du:"Fragrance store with Categories aur Featured collection."},
-  {n:"Business website", t:"Business", d:"Clinics, academies and salons: services, contact and WhatsApp button.", u:"https://student-management-system-ns.netlify.app/", du:"Clinics, academies aur salons ke liye Services, Contact aur WhatsApp button."},
-  {n:"Booking website", t:"Business", d:"Appointments for doctors, salons and tutors.", u:"https://muskannoor40pk-art.github.io/Student-Progress/", du:"Doctors, salons aur tutors ke liye Appointments."},
-  {n:"Landing page", t:"Landing page", d:"One page for a single offer, course or admission drive.", u:"https://muskannoor40pk-art.github.io/Registration-Form/", du:"Ek Offer, course ya admission drive ke liye single page."}
+  {n:"Team portfolio", t:"Portfolio", d:"Personal or team page for students, freelancers and professionals.", du:"Students, freelancers aur professionals ke liye Personal ya Team page.", u:"https://creativeteam-portfolio.netlify.app/"},
+  {n:"Online store", t:"Store", d:"Clothes, cosmetics and home sellers: products, cart and order button.", du:"Kapron, cosmetics aur home sellers ke liye Products, Cart aur Order button.", u:"https://muskannoor40pk-art.github.io/Muskan-Commerce-Sales-Dashboard/"},
+  {n:"Masha Chocolate", t:"Store", d:"Gift-box and dessert shop with menu and order button.", du:"Gift-box aur dessert shop ka Menu aur Order button.", u:"https://chocolate-masha.vercel.app/"},
+  {n:"Suit & Pant", t:"Store", d:"Men's wear catalogue with sizes and WhatsApp ordering.", du:"Men's wear catalogue with Sizes aur WhatsApp ordering.", u:"https://muskannoor40pk-art.github.io/React-App/"},
+  {n:"Perfume shop", t:"Store", d:"Fragrance store with categories and a featured collection.", du:"Fragrance store with Categories aur Featured collection.", u:"https://perfume-ns.netlify.app/"},
+  {n:"Business website", t:"Business", d:"Clinics, academies and salons: services, contact and WhatsApp button.", du:"Clinics, academies aur salons ke liye Services, Contact aur WhatsApp button.", u:"https://student-management-system-ns.netlify.app/"},
+  {n:"Booking website", t:"Business", d:"Appointments for doctors, salons and tutors.", du:"Doctors, salons aur tutors ke liye Appointments.", u:"https://muskannoor40pk-art.github.io/Problem-Solution-Website/"},
+  {n:"Landing page", t:"Landing page", d:"One page for a single offer, course or admission drive.", du:"Ek Offer, course ya admission drive ke liye single page.", u:"https://muskannoor40pk-art.github.io/Registration-Form/"}
 ];
 const TEAM = [
   {n:"Muskan Noor", r:"Front-end and automation", s:["HTML","CSS","JavaScript","React (learning)","n8n","Spline 3D"], g:"https://github.com/muskannoor40pk-art"},
@@ -240,7 +240,7 @@ const TEAM = [
 ];
 
 const $ = id => document.getElementById(id);
-const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 const COPY = {
   night:{
@@ -370,7 +370,7 @@ $("needForm").addEventListener("submit", async e => {
 
 /* hero 3D tilt (mouse only) */
 const stack = $("stack");
-if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches && matchMedia("(min-width:781px)").matches){
   addEventListener("mousemove", e => {
     const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
     stack.style.transform = `rotateX(${14 - y*16}deg) rotateY(${-28 + x*24}deg)`;
