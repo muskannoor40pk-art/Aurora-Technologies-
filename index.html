@@ -6,10 +6,10 @@
 <title>Aurora Technologies – Where Creativity Meets Innovation</title>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#172033;--paper:#f7f8fc;--card:#fff;--violet:#5156d9;--violet-d:#3d42b5;--line:#d9deea;--muted:#626d82;--accent:#ec6b66;--surface:#eef1f8}
+:root{--ink:#30270d;--paper:#fffdf3;--card:#fff;--violet:#d89b10;--violet-d:#b77900;--line:#eadca5;--muted:#75683e;--accent:#d89b10;--surface:#fff8d7}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{font:400 1rem/1.65 Inter,system-ui,sans-serif;background:linear-gradient(180deg,#fbfcff 0,#f4f6fb 62%,#eef1f8 100%);color:var(--ink)}
+body{font:400 1rem/1.65 Inter,system-ui,sans-serif;background:linear-gradient(180deg,#fff 0,#fffdf3 62%,#fff8d8 100%);color:var(--ink);overflow-x:hidden}
 h1,h2,h3{font-family:Sora,Inter,system-ui,sans-serif;line-height:1.15}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--violet);outline-offset:3px}
@@ -24,19 +24,20 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0
 nav b{font:800 1.3rem Sora,sans-serif}
 nav a{margin-left:20px;text-decoration:none;font-weight:500}
 .theme-toggle{margin-left:18px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:600 .85rem Inter,sans-serif;cursor:pointer;box-shadow:0 8px 24px #17203312}
-body.night{--ink:#f4f6ff;--paper:#0d1222;--card:#171d31;--violet:#9a98ff;--violet-d:#b0afff;--line:#3a4565;--muted:#b8c1dc;--accent:#ff9288;--surface:#12182b}
+body.night{--ink:#fffafa;--paper:#240914;--card:#35101d;--violet:#a83a57;--violet-d:#c15370;--line:#704050;--muted:#dbcbd0;--accent:#c15370;--surface:#2d0c18}
 body{transition:background .35s,color .35s}
-body.night{background:linear-gradient(145deg,#0d1222 0%,#11182d 55%,#15142d 100%)}
+body.night{background:linear-gradient(145deg,#240914 0%,#32101c 55%,#471526 100%)}
 body.night .pane{box-shadow:8px 8px 0 #eef2ff;border-color:#eef2ff}
-body.night .need{background:linear-gradient(135deg,#141a33,#34306d);border:1px solid var(--line)}
+body.night .need{background:linear-gradient(135deg,#35101d,#641d35);border:1px solid var(--line)}
+body.night .need:before{background:#ffffff12}
 body.night .btn.alt{border-color:var(--ink)}
-body.night .filters button{border-color:#596681;background:#1b233a;color:#f4f6ff}
-body.night .filters button:hover{background:#293454;color:#fff}
-body.night .filters button[aria-pressed=true]{background:#9a98ff;border-color:#b8b7ff;color:#11152b}
-body.night .demo,body.night .member{border-color:#3a4565;background:#171d31;box-shadow:0 18px 48px #00000035}
-body.night .theme-toggle{background:#171d31;border-color:#596681;color:#f4f6ff}
-body.night nav a{color:#dce2f7}
-body.night .demo a{color:#b4b2ff}
+body.night .filters button{border-color:#8a5666;background:#fff;color:#35101d}
+body.night .filters button:hover{background:#f7e8ed;color:#35101d}
+body.night .filters button[aria-pressed=true]{background:#a83a57;border-color:#c76682;color:#fff}
+body.night .demo,body.night .member{border-color:#704050;background:#35101d;box-shadow:0 18px 48px #00000035}
+body.night .theme-toggle{background:#35101d;border-color:#8a5666;color:#fffafa}
+body.night nav a{color:#fffafa}
+body.night .demo a{color:#efb8c8}
 body.night .tags span{color:#eef2ff}
 body.night .tags span{background:#222a43}
 body.night input,body.night textarea{color:#eef2ff;background:#0f1528}
@@ -59,9 +60,9 @@ body.night input,body.night textarea{color:#eef2ff;background:#0f1528}
 
 /* demos */
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
-.filters button{border:1px solid #bdc5d7;background:#fff;color:#172033;border-radius:999px;padding:8px 17px;font:600 .92rem Inter,sans-serif;cursor:pointer;box-shadow:0 4px 14px #17203308}
-.filters button:hover{background:#eef0ff;border-color:#777ce2;color:#3036a5}
-.filters button[aria-pressed=true]{background:#5156d9;border-color:#5156d9;color:#fff;box-shadow:0 6px 16px #5156d940}
+.filters button{border:1px solid #d4bb62;background:#fff;color:#30270d;border-radius:999px;padding:8px 17px;font:600 .92rem Inter,sans-serif;cursor:pointer;box-shadow:0 4px 14px #b7790012}
+.filters button:hover{background:#fff4c5;border-color:#b77900;color:#30270d}
+.filters button[aria-pressed=true]{background:#d89b10;border-color:#d89b10;color:#fff;box-shadow:0 6px 16px #d89b1040}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:18px}
 .demo{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px;text-align:left;box-shadow:0 18px 48px #17203312;transition:transform .2s,box-shadow .2s}
 .demo:hover{transform:translateY(-5px);box-shadow:0 24px 54px #17203320}
@@ -78,9 +79,9 @@ body.night input,body.night textarea{color:#eef2ff;background:#0f1528}
 .tags span{background:var(--paper);border-radius:6px;padding:2px 9px;font-size:.85rem}
 
 /* forms */
-.need{position:relative;overflow:hidden;background:linear-gradient(135deg,#19224a,#263b78);color:#fff;border-radius:28px;padding:52px;box-shadow:0 30px 80px #17203338}
-.need:before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:#8b85ff55;right:-100px;top:-150px}
-.need .sub{color:#d4daf2}
+.need{position:relative;overflow:hidden;background:linear-gradient(135deg,#d89b10,#efc85a);color:#fff;border-radius:28px;padding:52px;box-shadow:0 30px 80px #7a5a1738}
+.need:before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:#ffffff30;right:-100px;top:-150px}
+.need .sub{color:#fff9df}
 .project-layout{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.75fr);gap:44px;align-items:start}
 .project-form{display:grid;gap:12px}
 .contact-panel{display:grid;gap:14px}
@@ -103,7 +104,43 @@ dialog::backdrop{background:#101a3399}
 .stars button.on{color:#f5a623}
 .row{display:flex;gap:10px;margin-top:14px}
 
-@media(max-width:780px){.hero{grid-template-columns:1fr}.stage{height:320px}nav{gap:12px;align-items:flex-start}nav div{display:flex;flex-wrap:wrap;justify-content:flex-end}nav a{margin-left:8px}.project-layout{grid-template-columns:1fr}.need{padding:32px 22px}}
+@media(max-width:780px){
+  .wrap{padding:0 16px}
+  section{padding:48px 0}
+  nav{align-items:flex-start;gap:10px;padding:14px 0}
+  nav b{max-width:150px;font-size:1.05rem}
+  nav div{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+  nav a{margin-left:0;font-size:.82rem}
+  .theme-toggle{margin-left:0;padding:6px 10px}
+  .hero{grid-template-columns:minmax(0,1fr);gap:18px;padding:24px 0 48px}
+  .hero h1{font-size:clamp(2rem,10vw,2.65rem)}
+  .hero p{font-size:.95rem}
+  .hero .btn+.btn{margin-left:6px}
+  .hero .btn{padding:11px 14px;font-size:.9rem}
+  .stage{height:280px;width:100%;overflow:hidden}
+  .stack{width:190px;height:250px}
+  .filters{gap:7px}
+  .filters button{padding:7px 12px;font-size:.85rem}
+  .grid{grid-template-columns:1fr}
+  .team{grid-template-columns:1fr}
+  .demo,.member{padding:18px}
+  .project-layout{grid-template-columns:minmax(0,1fr);gap:28px}
+  .need{padding:30px 18px;border-radius:20px}
+  .contact-card{min-width:0}
+  .contact-card strong{display:block;font-size:.86rem;overflow-wrap:anywhere}
+  .row{flex-wrap:wrap}
+}
+@media(max-width:420px){
+  nav b{max-width:120px;font-size:.95rem}
+  nav div{max-width:210px}
+  nav a{font-size:.78rem}
+  .hero h1{font-size:2rem}
+  .hero .btn{display:inline-flex;justify-content:center}
+  .stage{height:250px}
+  .stack{width:170px;height:225px}
+  .need{padding:26px 14px}
+  .contact-card{padding:13px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -198,7 +235,7 @@ const DEMOS = [
 const TEAM = [
   {n:"Muskan Noor", r:"Front-end and automation", s:["HTML","CSS","JavaScript","React (learning)","n8n","Spline 3D"], g:"https://github.com/muskannoor40pk-art"},
   {n:"Nisha Shaikh", r:"Web developer", s:["HTML","CSS","JavaScript","Bootstrap","jQuery","PHP","Laravel","C#","ASP.NET MVC","MySQL"], g:"https://github.com/nishashaikh-dev"},
-  {n:"Hamza Hussain", r:"Web developer", s:["HTML","CSS","JavaScript","Bootstrap","Git"], g:"https://github.com/HamzaSoomro12"},
+  {n:"Hamza Hussain", r:"Full Stack Developer", s:["HTML","CSS","JavaScript","Bootstrap","React","Node.js","Express","MongoDB","PHP","Laravel","MySQL","Git","REST APIs"], g:"https://github.com/HamzaSoomro12"},
   {n:"Syeda Rida Shah", r:"Digital Marketing & Office Specialist", s:["MS Office","Microsoft Word","Excel","PowerPoint","Digital Marketing","Email Marketing","Social Media Advertising","SEO","Basic Computer Skills"], g:"#"}
 ];
 
